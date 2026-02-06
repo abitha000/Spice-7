@@ -2,95 +2,91 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+/* Spice 7 Restaurant Design System
+   A premium, dark immersive aesthetic with warm accents
+   Colors: Deep teal base, coral accent, warm cream text, gold highlights
 */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Deep teal/forest green base */
+    --background: 168 35% 8%;
+    --foreground: 40 30% 96%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    /* Card surfaces - slightly lighter than background */
+    --card: 168 30% 10%;
+    --card-foreground: 40 30% 96%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    /* Popover/overlay surfaces */
+    --popover: 168 32% 9%;
+    --popover-foreground: 40 30% 96%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Primary - Warm Coral accent */
+    --primary: 18 70% 60%;
+    --primary-foreground: 40 30% 98%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Secondary - Muted teal */
+    --secondary: 168 25% 15%;
+    --secondary-foreground: 40 30% 90%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Muted elements */
+    --muted: 168 20% 18%;
+    --muted-foreground: 40 15% 65%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Accent - Gold/amber highlights */
+    --accent: 42 65% 55%;
+    --accent-foreground: 168 35% 8%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    /* Destructive states */
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 40 30% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    /* Borders and inputs */
+    --border: 168 20% 20%;
+    --input: 168 20% 18%;
+    --ring: 18 70% 60%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 98%;
+    /* Sidebar (keeping for compatibility) */
+    --sidebar-background: 168 35% 6%;
+    --sidebar-foreground: 40 30% 90%;
+    --sidebar-primary: 18 70% 60%;
+    --sidebar-primary-foreground: 40 30% 98%;
+    --sidebar-accent: 168 25% 15%;
+    --sidebar-accent-foreground: 40 30% 90%;
+    --sidebar-border: 168 20% 15%;
+    --sidebar-ring: 18 70% 60%;
 
-    --sidebar-foreground: 240 5.3% 26.1%;
+    /* Custom Spice 7 tokens */
+    --cream: 40 40% 95%;
+    --cream-muted: 40 25% 85%;
+    --gold: 42 65% 55%;
+    --gold-muted: 42 40% 45%;
+    --coral: 18 70% 60%;
+    --coral-dark: 18 60% 45%;
+    --teal-deep: 168 40% 6%;
+    --teal-light: 168 25% 25%;
+    --burgundy: 350 45% 30%;
 
-    --sidebar-primary: 240 5.9% 10%;
+    /* Gradients */
+    --gradient-hero: linear-gradient(180deg, hsl(168 35% 8% / 0.3) 0%, hsl(168 35% 8% / 0.95) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(168 30% 12%) 0%, hsl(168 35% 8%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(18 70% 60%) 0%, hsl(42 65% 55%) 100%);
+    --gradient-overlay: linear-gradient(180deg, transparent 0%, hsl(168 35% 8% / 0.8) 50%, hsl(168 35% 8%) 100%);
 
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(168 35% 4% / 0.5);
+    --shadow-glow: 0 0 40px -10px hsl(18 70% 60% / 0.3);
+    --shadow-card: 0 8px 32px -8px hsl(168 35% 4% / 0.6);
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Dark mode is the default for this design */
+    --background: 168 35% 8%;
+    --foreground: 40 30% 96%;
   }
 }
 
@@ -99,7 +95,128 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .heading-display {
+    @apply font-serif tracking-tight;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--cream)) 0%, hsl(var(--gold)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-coral {
+    background: linear-gradient(135deg, hsl(var(--coral)) 0%, hsl(var(--gold)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass-card {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .botanical-border {
+    position: relative;
+  }
+
+  .botanical-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid hsl(var(--gold) / 0.2);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .divider-ornate {
+    @apply relative flex items-center justify-center;
+  }
+
+  .divider-ornate::before,
+  .divider-ornate::after {
+    content: '';
+    @apply flex-1 h-px bg-gradient-to-r;
+  }
+
+  .divider-ornate::before {
+    background: linear-gradient(90deg, transparent 0%, hsl(var(--gold) / 0.4) 100%);
+  }
+
+  .divider-ornate::after {
+    background: linear-gradient(90deg, hsl(var(--gold) / 0.4) 0%, transparent 100%);
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out forwards;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .parallax-slow {
+    will-change: transform;
   }
 }
