@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Instagram, Facebook, Twitter } from "lucide-react";
 
 const socialLinks = [
-  { icon: Instagram, href: "#", label: "Instagram" },
+  { icon: Instagram, href: "https://www.instagram.com/spice7restaurant?igsh=MXV2Z29yeXE2ZjJjdQ==", label: "Instagram" },
   { icon: Facebook, href: "#", label: "Facebook" },
   { icon: Twitter, href: "#", label: "Twitter" },
 ];

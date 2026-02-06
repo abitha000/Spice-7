@@ -1,19 +1,19 @@
 import { useRef } from "react";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
-import heroBg from "@/assets/hero-bg.jpg";
 import restaurantInterior from "@/assets/restaurant-interior.jpg";
 import dishBiryani from "@/assets/dish-biryani.jpg";
 import dishCurry from "@/assets/dish-curry.jpg";
 import dishKebab from "@/assets/dish-kebab.jpg";
-import drinks from "@/assets/drinks.jpg";
+import dishAsian from "@/assets/dish-asian.jpg";
+import dishNoodles from "@/assets/dish-noodles.jpg";
 
 const galleryImages = [
   { src: restaurantInterior, alt: "Restaurant ambience" },
-  { src: heroBg, alt: "Signature dishes" },
   { src: dishBiryani, alt: "Biryani" },
   { src: dishCurry, alt: "Curry" },
   { src: dishKebab, alt: "Kebabs" },
-  { src: drinks, alt: "Drinks" },
+  { src: dishAsian, alt: "Asian cuisine" },
+  { src: dishNoodles, alt: "Hakka Noodles" },
 ];
 
 export const GallerySection = () => {

@@ -43,7 +43,7 @@ export const HeroSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="inline-block text-gold/90 text-sm md:text-base font-medium tracking-[0.3em] uppercase mb-6"
+            className="inline-block text-gold/90 text-sm md:text-base font-medium tracking-[0.3em] uppercase mb-6 mt-16 md:mt-8"
           >
             Multi-Cuisine Restaurant
           </motion.span>

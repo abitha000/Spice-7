@@ -5,7 +5,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 interface MenuItem {
   name: string;
   description: string;
-  price: string;
   isVeg: boolean;
   isSignature?: boolean;
 }
@@ -21,72 +20,72 @@ const menuData: MenuCategory[] = [
     id: "curries",
     name: "Curries",
     items: [
-      { name: "Butter Chicken", description: "Tandoori chicken in rich tomato cream sauce", price: "₹395", isVeg: false, isSignature: true },
-      { name: "Paneer Tikka Masala", description: "Grilled cottage cheese in spiced gravy", price: "₹345", isVeg: true, isSignature: true },
-      { name: "Lamb Rogan Josh", description: "Slow-cooked lamb in Kashmiri spices", price: "₹445", isVeg: false },
-      { name: "Dal Makhani", description: "Black lentils simmered overnight with cream", price: "₹295", isVeg: true },
-      { name: "Chicken Chettinad", description: "South Indian spiced chicken curry", price: "₹375", isVeg: false },
-      { name: "Palak Paneer", description: "Cottage cheese in creamy spinach gravy", price: "₹325", isVeg: true },
+      { name: "Butter Chicken", description: "Tandoori chicken in rich tomato cream sauce", isVeg: false, isSignature: true },
+      { name: "Paneer Tikka Masala", description: "Grilled cottage cheese in spiced gravy", isVeg: true, isSignature: true },
+      { name: "Lamb Rogan Josh", description: "Slow-cooked lamb in Kashmiri spices", isVeg: false },
+      { name: "Dal Makhani", description: "Black lentils simmered overnight with cream", isVeg: true },
+      { name: "Chicken Chettinad", description: "South Indian spiced chicken curry", isVeg: false },
+      { name: "Palak Paneer", description: "Cottage cheese in creamy spinach gravy", isVeg: true },
     ],
   },
   {
     id: "biryani",
     name: "Biryani & Rice",
     items: [
-      { name: "Hyderabadi Dum Biryani", description: "Aromatic basmati with tender lamb, saffron & dum spices", price: "₹425", isVeg: false, isSignature: true },
-      { name: "Chicken Biryani", description: "Fragrant rice layered with marinated chicken", price: "₹375", isVeg: false },
-      { name: "Vegetable Biryani", description: "Garden vegetables with aromatic rice", price: "₹325", isVeg: true },
-      { name: "Prawn Biryani", description: "Coastal style biryani with jumbo prawns", price: "₹495", isVeg: false },
-      { name: "Jeera Rice", description: "Cumin-tempered basmati rice", price: "₹175", isVeg: true },
-      { name: "Saffron Pulao", description: "Fragrant rice with nuts and saffron", price: "₹225", isVeg: true },
+      { name: "Hyderabadi Dum Biryani", description: "Aromatic basmati with tender lamb, saffron & dum spices", isVeg: false, isSignature: true },
+      { name: "Chicken Biryani", description: "Fragrant rice layered with marinated chicken", isVeg: false },
+      { name: "Vegetable Biryani", description: "Garden vegetables with aromatic rice", isVeg: true },
+      { name: "Prawn Biryani", description: "Coastal style biryani with jumbo prawns", isVeg: false },
+      { name: "Jeera Rice", description: "Cumin-tempered basmati rice", isVeg: true },
+      { name: "Saffron Pulao", description: "Fragrant rice with nuts and saffron", isVeg: true },
     ],
   },
   {
     id: "asian",
     name: "Asian House",
     items: [
-      { name: "Hakka Noodles", description: "Wok-tossed noodles with vegetables", price: "₹275", isVeg: true, isSignature: true },
-      { name: "Chicken Manchurian", description: "Indo-Chinese classic in spicy sauce", price: "₹325", isVeg: false },
-      { name: "Chilli Paneer", description: "Crispy paneer in fiery Indo-Chinese sauce", price: "₹295", isVeg: true },
-      { name: "Dragon Prawns", description: "Crispy prawns in spicy garlic sauce", price: "₹425", isVeg: false },
-      { name: "Veg Fried Rice", description: "Wok-fried rice with mixed vegetables", price: "₹245", isVeg: true },
-      { name: "Schezwan Chicken", description: "Fiery Schezwan style stir-fry", price: "₹345", isVeg: false },
+      { name: "Hakka Noodles", description: "Wok-tossed noodles with vegetables", isVeg: true, isSignature: true },
+      { name: "Chicken Manchurian", description: "Indo-Chinese classic in spicy sauce", isVeg: false },
+      { name: "Chilli Paneer", description: "Crispy paneer in fiery Indo-Chinese sauce", isVeg: true },
+      { name: "Dragon Prawns", description: "Crispy prawns in spicy garlic sauce", isVeg: false },
+      { name: "Veg Fried Rice", description: "Wok-fried rice with mixed vegetables", isVeg: true },
+      { name: "Schezwan Chicken", description: "Fiery Schezwan style stir-fry", isVeg: false },
     ],
   },
   {
     id: "starters",
     name: "Starters",
     items: [
-      { name: "Tandoori Chicken", description: "Char-grilled half chicken with spices", price: "₹395", isVeg: false, isSignature: true },
-      { name: "Paneer Tikka", description: "Grilled cottage cheese with peppers", price: "₹295", isVeg: true },
-      { name: "Seekh Kebab", description: "Minced lamb skewers from the tandoor", price: "₹375", isVeg: false },
-      { name: "Fish Amritsari", description: "Crispy fried fish with carom seeds", price: "₹345", isVeg: false },
-      { name: "Hara Bhara Kebab", description: "Spinach and pea vegetarian patties", price: "₹245", isVeg: true },
-      { name: "Chicken Malai Tikka", description: "Creamy yogurt marinated chicken", price: "₹345", isVeg: false },
+      { name: "Tandoori Chicken", description: "Char-grilled half chicken with spices", isVeg: false, isSignature: true },
+      { name: "Paneer Tikka", description: "Grilled cottage cheese with peppers", isVeg: true },
+      { name: "Seekh Kebab", description: "Minced lamb skewers from the tandoor", isVeg: false },
+      { name: "Fish Amritsari", description: "Crispy fried fish with carom seeds", isVeg: false },
+      { name: "Hara Bhara Kebab", description: "Spinach and pea vegetarian patties", isVeg: true },
+      { name: "Chicken Malai Tikka", description: "Creamy yogurt marinated chicken", isVeg: false },
     ],
   },
   {
     id: "breads",
     name: "Breads",
     items: [
-      { name: "Butter Naan", description: "Soft leavened bread with butter", price: "₹75", isVeg: true },
-      { name: "Garlic Naan", description: "Naan topped with garlic and coriander", price: "₹85", isVeg: true },
-      { name: "Tandoori Roti", description: "Whole wheat clay oven bread", price: "₹55", isVeg: true },
-      { name: "Cheese Naan", description: "Stuffed with melted cheese", price: "₹115", isVeg: true },
-      { name: "Laccha Paratha", description: "Layered flaky flatbread", price: "₹75", isVeg: true },
-      { name: "Keema Naan", description: "Stuffed with spiced minced meat", price: "₹145", isVeg: false },
+      { name: "Butter Naan", description: "Soft leavened bread with butter", isVeg: true },
+      { name: "Garlic Naan", description: "Naan topped with garlic and coriander", isVeg: true },
+      { name: "Tandoori Roti", description: "Whole wheat clay oven bread", isVeg: true },
+      { name: "Cheese Naan", description: "Stuffed with melted cheese", isVeg: true },
+      { name: "Laccha Paratha", description: "Layered flaky flatbread", isVeg: true },
+      { name: "Keema Naan", description: "Stuffed with spiced minced meat", isVeg: false },
     ],
   },
   {
     id: "drinks",
     name: "Drinks",
     items: [
-      { name: "Mango Lassi", description: "Sweet yogurt smoothie with mango", price: "₹145", isVeg: true, isSignature: true },
-      { name: "Rose Sherbet", description: "Traditional rose-infused cooler", price: "₹125", isVeg: true },
-      { name: "Masala Chaas", description: "Spiced buttermilk with mint", price: "₹95", isVeg: true },
-      { name: "Fresh Lime Soda", description: "Sweet or salted lime refresher", price: "₹85", isVeg: true },
-      { name: "Virgin Mojito", description: "Mint and lime mocktail", price: "₹165", isVeg: true },
-      { name: "Oreo Shake", description: "Creamy cookies and cream shake", price: "₹175", isVeg: true },
+      { name: "Mango Lassi", description: "Sweet yogurt smoothie with mango", isVeg: true, isSignature: true },
+      { name: "Rose Sherbet", description: "Traditional rose-infused cooler", isVeg: true },
+      { name: "Masala Chaas", description: "Spiced buttermilk with mint", isVeg: true },
+      { name: "Fresh Lime Soda", description: "Sweet or salted lime refresher", isVeg: true },
+      { name: "Virgin Mojito", description: "Mint and lime mocktail", isVeg: true },
+      { name: "Oreo Shake", description: "Creamy cookies and cream shake", isVeg: true },
     ],
   },
 ];
@@ -124,7 +123,6 @@ const MenuItemCard = ({ item, index }: { item: MenuItem; index: number }) => {
         </div>
         <p className="text-cream-muted text-sm">{item.description}</p>
       </div>
-      <span className="font-medium text-cream whitespace-nowrap">{item.price}</span>
     </motion.div>
   );
 };
