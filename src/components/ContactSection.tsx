@@ -6,15 +6,17 @@ import { Button } from "./ui/button";
 const contactInfo = [
   {
     icon: MapPin,
-    label: "Address",
-    value: "123 Flavour Street, Gourmet District",
-    subValue: "Bangalore, Karnataka 560001",
+    label: "Location",
+    value: "Spice 7 Restaurant",
+    subValue: "View on Google Maps",
+    link: "https://maps.app.goo.gl/sUM9qz8EdxttptoP6",
   },
   {
     icon: Phone,
-    label: "Reservations",
-    value: "+91 98765 43210",
-    subValue: "Call us for bookings",
+    label: "WhatsApp",
+    value: "+91 70101 46754",
+    subValue: "Message us for bookings",
+    link: "https://wa.me/917010146754",
   },
   {
     icon: Clock,
@@ -24,9 +26,10 @@ const contactInfo = [
   },
   {
     icon: Mail,
-    label: "Email",
-    value: "hello@spice7.com",
-    subValue: "For inquiries & events",
+    label: "Instagram",
+    value: "@spice7restaurant",
+    subValue: "Follow us for updates",
+    link: "https://www.instagram.com/spice7restaurant?igsh=MXV2Z29yeXE2ZjJjdQ==",
   },
 ];
 
@@ -70,24 +73,33 @@ export const ContactSection = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="grid sm:grid-cols-2 gap-6"
           >
-            {contactInfo.map((item, index) => (
-              <motion.div
-                key={item.label}
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
-                className="glass-card rounded-xl p-6 hover-lift group"
-              >
-                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mb-4 group-hover:bg-primary/30 transition-colors">
-                  <item.icon className="w-5 h-5 text-coral" />
-                </div>
-                <span className="text-gold/80 text-xs tracking-wider uppercase block mb-2">
-                  {item.label}
-                </span>
-                <p className="text-cream font-medium mb-1">{item.value}</p>
-                <p className="text-cream-muted text-sm">{item.subValue}</p>
-              </motion.div>
-            ))}
+            {contactInfo.map((item, index) => {
+              const CardWrapper = item.link ? 'a' : 'div';
+              const cardProps = item.link ? { href: item.link, target: "_blank", rel: "noopener noreferrer" } : {};
+              
+              return (
+                <motion.div
+                  key={item.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
+                >
+                  <CardWrapper
+                    {...cardProps}
+                    className={`glass-card rounded-xl p-6 hover-lift group block ${item.link ? 'cursor-pointer' : ''}`}
+                  >
+                    <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mb-4 group-hover:bg-primary/30 transition-colors">
+                      <item.icon className="w-5 h-5 text-coral" />
+                    </div>
+                    <span className="text-gold/80 text-xs tracking-wider uppercase block mb-2">
+                      {item.label}
+                    </span>
+                    <p className="text-cream font-medium mb-1">{item.value}</p>
+                    <p className="text-cream-muted text-sm">{item.subValue}</p>
+                  </CardWrapper>
+                </motion.div>
+              );
+            })}
           </motion.div>
 
           {/* CTA Card */}
@@ -114,10 +126,10 @@ export const ContactSection = () => {
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button variant="hero" size="xl" asChild>
-                  <a href="tel:+919876543210">Call Now</a>
+                  <a href="https://wa.me/917010146754" target="_blank" rel="noopener noreferrer">WhatsApp Now</a>
                 </Button>
                 <Button variant="heroOutline" size="xl" asChild>
-                  <a href="mailto:hello@spice7.com">Email Us</a>
+                  <a href="https://maps.app.goo.gl/sUM9qz8EdxttptoP6" target="_blank" rel="noopener noreferrer">Get Directions</a>
                 </Button>
               </div>
 

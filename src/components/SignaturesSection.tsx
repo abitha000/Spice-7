@@ -4,7 +4,7 @@ import dishBiryani from "@/assets/dish-biryani.jpg";
 import dishKebab from "@/assets/dish-kebab.jpg";
 import dishCurry from "@/assets/dish-curry.jpg";
 import dishAsian from "@/assets/dish-asian.jpg";
-import drinks from "@/assets/drinks.jpg";
+import dishNoodles from "@/assets/dish-noodles.jpg";
 
 interface SignatureDish {
   name: string;
@@ -39,10 +39,10 @@ const signatureDishes: SignatureDish[] = [
     image: dishAsian,
   },
   {
-    name: "Signature Mocktails",
-    description: "From creamy mango lassi to refreshing rose sherbet—drinks crafted to cool and delight.",
-    cuisine: "Refreshments",
-    image: drinks,
+    name: "Hakka Noodles",
+    description: "Wok-tossed noodles with crispy vegetables in our signature Indo-Chinese style.",
+    cuisine: "Asian House",
+    image: dishNoodles,
   },
 ];
 
